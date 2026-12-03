@@ -1,0 +1,62 @@
+<header class="main-header">
+    <div class="main-header__brand">
+        <h1 class="main-header__title">
+            <span class="main-header__title--blue">ProWay</span>
+            <span class="main-header__title--orange">Computers</span>
+        </h1>
+        <button
+            class="main-header__toggle"
+            type="button"
+            [attr.aria-expanded]="menuOpen"
+            aria-controls="main-header-menu"
+            [attr.aria-label]="menuOpen ? 'Fechar menu' : 'Abrir menu'"
+            (click)="toggleMenu()"
+        >
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+    <div class="container-menu">
+        <nav id="main-header-menu" class="main-header__menu" [class.is-open]="menuOpen">
+        <ul>
+            <li><a routerLink="/produtos">Produtos</a></li>
+            <li>
+                <a routerLink="/carrinho">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    Carrinho
+                    <span *ngIf="cartQuantity() > 0" class="cart-count">{{ cartQuantity() }}</span>
+                </a>
+                
+            </li>
+            <li>
+                <a href="/contact">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+            </li> 
+            <li>
+                <a href="/contact">
+                   
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                </li> 
+            <li>
+                <a href="/contact">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </li> 
+        </ul>
+    </nav>
+
+    <form class="search-form" (ngSubmit)="search()">
+        <input
+            type="search"
+            name="searchTerm"
+            placeholder="Pesquisar produtos..."
+            aria-label="Pesquisar produtos"
+            [(ngModel)]="searchTerm"
+        >
+        <button type="submit" aria-label="Pesquisar">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+    </form>
+    </div>
+</header>

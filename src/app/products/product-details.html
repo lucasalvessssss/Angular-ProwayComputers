@@ -1,0 +1,52 @@
+<ng-container *ngIf="produto as product; else productNotFound">
+  <article class="product-detail">
+    <a
+      class="product-detail__back-link"
+      routerLink="/produtos"
+      aria-label="Voltar à lista de produtos"
+    >
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    </a>
+    <img [src]="product.imagem" [alt]="product.descricao">
+    <div class="product-detail__info">
+      <h1>{{ product.descricao }}</h1>
+      <p *ngIf="product.desconto !== undefined" class="product-detail__discount">{{ product.desconto }}% OFF</p>
+      <p class="product-detail__price">R$ {{ product.preco.toFixed(2) }}</p>
+      <p class="product-detail__description">{{ product.descricaoPreco }}</p>
+      <p class="product-detail__stock">{{ product.quantidadeDisponivel }} unidades disponíveis</p>
+      <fieldset class="product-detail__quantity">
+        <legend>Quantidade</legend>
+        <div class="product-detail__quantity-controls">
+          <button
+            type="button"
+            aria-label="Diminuir quantidade"
+            [disabled]="quantity === 1"
+            (click)="decreaseQuantity()"
+          >
+            <i class="fa-solid fa-minus" aria-hidden="true"></i>
+          </button>
+          <span class="product-detail__quantity-value" aria-live="polite">{{ quantity }}</span>
+          <button
+            type="button"
+            aria-label="Aumentar quantidade"
+            [disabled]="quantity >= product.quantidadeDisponivel"
+            (click)="increaseQuantity()"
+          >
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          </button>
+        </div>
+      </fieldset>
+      <button class="product-detail__add-to-cart" type="button" (click)="addToCart(product)">
+        <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
+        Adicionar ao carrinho
+      </button>
+      <p *ngIf="addedToCart" class="product-detail__cart-feedback" role="status">
+        Produto adicionado ao carrinho.
+      </p>
+    </div>
+  </article>
+</ng-container>
+
+<ng-template #productNotFound>
+  <app-product-not-found></app-product-not-found>
+</ng-template>

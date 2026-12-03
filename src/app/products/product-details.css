@@ -1,0 +1,174 @@
+.product-detail {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin: 40px auto;
+  padding: 64px 24px 24px;
+}
+
+.product-detail__back-link {
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--blue);
+  font-size: 24px;
+  text-decoration: none;
+}
+
+.product-detail__back-link:hover {
+  background-color: var(--light-gray);
+}
+
+.product-detail__back-link:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.product-detail img {
+  width: min(100%, 320px);
+  border-radius: 4px;
+}
+
+.product-detail__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 10px;
+  min-width: 240px;
+}
+
+.product-detail h1 {
+  margin: 0;
+  color: var(--blue);
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.product-detail__discount {
+  margin: 0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--orange);
+  color: white;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.product-detail__price {
+  margin: 0;
+  color: var(--orange);
+  font-family: 'Roboto', sans-serif;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.product-detail__description {
+  margin: 0;
+  color: var(--gray);
+  font-family: 'Roboto', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.product-detail__stock {
+  margin: 0;
+  color: var(--gray);
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.product-detail__quantity {
+  display: flex;
+  flex-direction: column;
+  row-gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--gray);
+  font-family: 'Poppins', sans-serif;
+}
+
+.product-detail__quantity legend {
+  margin-bottom: 4px;
+  padding: 0;
+}
+
+.product-detail__quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.product-detail__quantity-controls button {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--blue);
+  color: white;
+  cursor: pointer;
+}
+
+.product-detail__quantity-controls button:disabled {
+  background-color: var(--light-gray-2);
+  color: var(--gray);
+  cursor: not-allowed;
+}
+
+.product-detail__quantity-controls button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.product-detail__quantity-value {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.product-detail__add-to-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 4px;
+  background-color: #ffc107;
+  color: #212529;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s ease-in-out;
+}
+
+.product-detail__add-to-cart:hover {
+  filter: brightness(0.95);
+}
+
+.product-detail__add-to-cart:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.product-detail__cart-feedback {
+  margin: 0;
+  color: var(--gray);
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+}

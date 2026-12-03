@@ -1,0 +1,24 @@
+<section class="product-list" *ngIf="productos().length > 0; else noProducts">
+  <div class="product-list__card" *ngFor="let product of productos()">
+    <div class="product-list__content">
+      <img src="{{ product.imagem }}" alt="{{ product.descricao }}">
+      <h2 class="product-item__name">{{ product.descricao }}</h2>
+      <p *ngIf="product.desconto !== undefined" class="product-item__discount">{{ product.desconto }}% OFF</p>
+      <p class="product-item__price">R$ {{ product.preco.toFixed(2) }}</p>
+      <p class="product-item__description">{{ product.descricaoPreco }}</p>
+      <p class="product-item__stock">{{ product.quantidadeDisponivel }} unidades disponíveis</p>
+      <button class="product-item__buy-button" type="button" [routerLink]="['/produtos', product.id]">Comprar</button>
+    </div>
+  </div>
+</section>
+
+<ng-template #noProducts>
+  <section class="product-search-empty" *ngIf="searchTerm(); else productNotFound" role="status">
+    <h2>Nenhum produto encontrado</h2>
+    <p>Não encontramos resultados para "{{ searchTerm() }}".</p>
+  </section>
+</ng-template>
+
+<ng-template #productNotFound>
+  <app-product-not-found></app-product-not-found>
+</ng-template>

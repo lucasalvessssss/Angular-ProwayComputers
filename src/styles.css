@@ -1,0 +1,23 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --blue: #0d6efd;
+  --orange: #f58220;
+  --dark-blue: #0a58ca;
+  --gray: #6c757d;
+  --light-gray: #f8f9fa;
+  --light-gray-2: #e9ecef;
+  --warm-gray: #f7f1ec;
+}
+
+h2 {
+  font-family: 'Poppins', sans-serif;
+}
+
+p {
+  font-family: 'Roboto', sans-serif;
+}
+
+.footer i,
+.footer svg {
+  color: var(--orange);
+}
