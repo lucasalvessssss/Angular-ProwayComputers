@@ -2,58 +2,79 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
 
-## Development server
+## Funcionalidades
 
-To start a local development server, run:
+- Catálogo com preço, desconto e quantidade disponível.
+- Busca de produtos pelo nome, sem diferenciar maiúsculas de minúsculas.
+- Página de detalhes com seleção de quantidade limitada ao estoque.
+- Carrinho com alteração de quantidades, remoção de itens e subtotal.
+- Finalização simulada: exibe uma confirmação, limpa o carrinho e retorna ao catálogo.
+- Layout responsivo para diferentes tamanhos de tela.
 
-```bash
-ng serve
-```
+> Este projeto é uma demonstração de front-end: os produtos e o estoque são dados locais, e as compras não são enviadas a um servidor nem persistidas após recarregar a página.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tecnologias
 
-## Code scaffolding
+- Angular 22
+- TypeScript
+- CSS
+- Vitest para testes unitários
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+As fontes Poppins e Roboto, além dos ícones Font Awesome, são carregados de serviços externos.
 
-```bash
-ng generate component component-name
-```
+## Requisitos
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Node.js e npm
+- Navegador moderno
 
-```bash
-ng generate --help
-```
+## Como executar
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Clone o repositório e entre na pasta do projeto:
 
 ```bash
-ng test
+git clone <URL_DO_REPOSITORIO>
+cd proway-computers
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Instale as dependências e inicie o servidor de desenvolvimento:
 
 ```bash
-ng e2e
+npm install
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Abra [http://localhost:4200](http://localhost:4200). O servidor atualiza a aplicação quando os arquivos são alterados.
 
-## Additional Resources
+## Comandos
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Comando | Descrição |
+| --- | --- |
+| `npm start` | Inicia o servidor de desenvolvimento. |
+| `npm test` | Executa os testes unitários com Vitest. |
+| `npm run build` | Gera a versão de produção em `dist/`. |
+| `npm run watch` | Recompila continuamente em modo de desenvolvimento. |
+
+## Rotas principais
+
+| Rota | Página |
+| --- | --- |
+| `/` ou `/produtos` | Catálogo de produtos |
+| `/produtos/:id` | Detalhes de um produto |
+| `/carrinho` | Carrinho de compras |
+
+## Estrutura do projeto
+
+```text
+src/
+├── app/
+│   ├── cart/       # Carrinho e serviço de estado
+│   ├── footer/     # Rodapé
+│   ├── header/     # Cabeçalho, navegação e busca
+│   └── products/   # Catálogo, detalhes e dados dos produtos
+├── assets/         # Arquivos estáticos da aplicação
+└── styles.css      # Estilos globais
+public/
+└── assets/         # Imagens dos produtos
+```
+
+Os dados do catálogo podem ser alterados em `src/app/products/produtos.ts`; as imagens correspondentes ficam em `public/assets/`.
